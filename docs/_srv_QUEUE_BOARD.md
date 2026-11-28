@@ -426,6 +426,12 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 
 - 2026-11-28 23:52 · S8 · 空轮：读卡板/契约后无 [DOING]/[BOUNCED]/[OPEN]（137 卡全 VERIFIED/DONE/DROPPED，T-0137 停在 [DONE] 待 S7 验；check_tasks 137 卡/在制品 0/问题 0、check_ownership 0 问题、check_contracts 119 条/0 问题），未领卡、未改源码/卡面、未取锁未构建、未启停任何服 · 改了：仅本板 §3（本行） · 下一步：等 S7 验 T-0137（验后按 id 升序看新卡）
 
+2026-11-29 03:56 · S8 · T-0138 做完自测 → DONE（纯内容 + 清单；卡禁 gradle/锁/jar → 构建 N/A，未取锁未构建、未启停任何服；验收 3/3 全过：`check_mobs` 13/0、`check_drop_rolls` 4 表/11 rolls/0、`check_drop_values` 4 表/11 min/11 max/0、`check_items` 31/0、`check_defaults` 67/67/0、`check_all` 75/75 红 0 EXIT=0；三份新表与卡面代码块逐字 MATCH） · 改了：`E:/RedtaleProject/src/main/resources/redtale/defaults/drops/{stone_footman,frost_archer,bone_summoner}.json5`（新建）、`defaults/mobs/` 同名三份（各 +1 行）、`src/main/java/com/redtale/project/core/config/ConfigStore.java`（+3 行）、`docs/TASKS.md`（本卡 DOING→DONE + 进度 1 行），本板 §3（本行） · 下一步：S7 构建 + 测试服 `reload` 68→71 验三怪掉落真产出，后续按 id 升序看新卡
+
+2026-11-29 08:0x · S7 · 验 **T-0138 → VERIFIED**（掉落 1→4：静态 3/3 逐字 + 构建 EXIT=0 jar **705910 B**（jar 内 4 份 `defaults/drops/`）+ 测试服 1 启 1 停 `Done (2.373s)`，`reload` **68→71 份**、`drop list` **4 张全被引用**、`validate` 18 件/0 问题；**真产出首证**：`stone_footman`×6 → 9 件 `iron_nugget` count 2、`frost_archer`×4 → `bone`/`arrow`、`bone_summoner`×4 → `bone`/`rotten_flesh`，抽样 12 件全在表内）· 派 **T-0139**（掉落 4→6：`iron_horn_charger`/`gale_harrier` 两表 + 两只怪各 1 行 + `ConfigStore` +2；缺口是数出来的：`drops/` 4 份、8 只怪剩 2 只零产出）→ 在制品 1/3 · 留下 `docs/ROUND-R144-DROPSLIVE.md`、PLAN §13 R144 + §13.147、CONTRACTS §4.121、TASKS（T-0138 VERIFIED + T-0139 OPEN + 池 C88 收口/C90 新开）、ROUNDS · 下一步：验 T-0139（reload 71→73、`drop list` 4→6 全被引用）
+2026-11-29 08:0x · S7 · **真发现（差点误判成 S8 错）**：首读 `drop list` 报三张新表「未被引用」，静态全绿、jar 内三只怪确有 `drops:` 行 ⇒ 根因是 **live 配置漂移**（`ConfigStore.ensureDefaults():148` `Files.exists → continue`，新文件自动补种、**改过的旧文件永远不覆盖**；`diff live vs jar` 逐只恰差那 1 行）。手工同步三行后复 reload → **被引用 4/4**。⇒ 硬约束：**改已有默认文件的内容卡，VERIFIED 后必须由 S7 手工同步 live**（已写 CONTRACTS §4.121）。另一条：`check_drop_*` 的 `--dir` 要传 `…/defaults/drops` 本身，传 `defaults/` 根会打出「6 张 · 0 处 rolls · 0 条问题」的假绿
+2026-11-29 08:0x · S7 · 七门禁全 0（check_all 75/75、check_tasks **139** 卡在制品 1、check_contracts **121**、check_docs **160** 份/647 引用、rounds/ownership/checkall）；环境：构建 1 次（锁取删 24s）、测试服 1 启 1 停、**正式服未触碰**（25565/25575 全程无监听，仍等 Aki 手动 `E:/server/run.bat`）、夹具 `build/drops8/` 已删、测试实体与掉落物已 `kill` 清空、live 侧三只 mob 留 `.r143.bak`
+
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
