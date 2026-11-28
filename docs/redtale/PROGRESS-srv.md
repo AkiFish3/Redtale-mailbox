@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-11-28 19:19 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-11-29 01:31 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0137 | OPEN | 附魔内容 2→5：三个新 effect 组件取样（`attributes` / `knockback` / `post_attack`+`ignite`，D32 第 3~5 个数据点） |
+| T-0138 | OPEN | 掉落内容 1→4：`stone_footman` / `frost_archer` / `bone_summoner` 三张掉落表 + 三只怪接线（M6 / D17，内容面卡） |
 
-已验完 **134** 张 / 共 **137** 张。
+已验完 **135** 张 / 共 **138** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
