@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-11-29 13:51 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-11-29 20:01 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0140 | OPEN | 技能内容 4→7：`frost_lance` / `ram_charge` / `grave_bind` 三条技能，首次给 `debuff` / `knockback` / `stun` 三个零内容原语接上配置（M5 / D17，内容面卡，池 C91） |
+| T-0141 | OPEN | 技能内容 7→10：`blood_mend` / `ember_ward` / `shard_volley` 三条，首次给 `heal` / `buff` / `projectile` 三个零内容原语接上配置（M5 / D17，内容面卡，池 C91） |
 
-已验完 **137** 张 / 共 **140** 张。
+已验完 **138** 张 / 共 **141** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
