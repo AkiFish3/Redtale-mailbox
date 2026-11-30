@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-11-30 14:49 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-11-30 21:00 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0144 | OPEN | 物品技能绑定 4→6：`demo_spear` / `demo_warhammer` 各挂一条技能（M5 出口「右键释放技能」第二批，D1 / D33，内容面卡，池 C94） |
+| T-0145 | OPEN | 刷怪替换 1→3：`stray`→`frost_archer`、`witch`→`ash_caster` 两条新规则（M6 出口「怪真在世界里出现」，D26 / D4，内容面卡，池 C97） |
 
-已验完 **141** 张 / 共 **144** 张。
+已验完 **142** 张 / 共 **145** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
