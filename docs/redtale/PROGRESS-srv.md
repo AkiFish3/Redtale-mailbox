@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-11-30 02:13 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-11-30 08:38 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0142 | OPEN | 技能内容 10→12：`blink_step` / `void_grasp` 两条，首次给 `dash` / `pull` 两个零内容位移原语接上配置（M5 / D17，内容面卡，池 C92） |
+| T-0143 | OPEN | 物品技能绑定 1→4：`demo_dagger` / `demo_battlestaff` / `demo_greataxe` 各挂一条技能（M5 出口「右键释放技能」，D1 / D33，内容面卡，池 C94） |
 
-已验完 **139** 张 / 共 **142** 张。
+已验完 **140** 张 / 共 **143** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
