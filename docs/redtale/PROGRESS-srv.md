@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-01 03:09 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-01 09:35 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0146 | OPEN | 刷怪替换 3→5：`skeleton`→`bone_summoner`、`goat`→`iron_horn_charger` 两条新规则（M6 出口「怪真在世界里出现」第二批，D26 / D4，内容面卡，池 C97） |
+| T-0147 | OPEN | 掉落 6→7：`ash_caster` 补掉落表 + 接线（M6 第四层最后一只真实缺口，D1 / D17，内容面卡，池 C99） |
 
-已验完 **143** 张 / 共 **146** 张。
+已验完 **144** 张 / 共 **147** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
