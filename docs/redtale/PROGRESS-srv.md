@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-01 22:00 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-02 04:14 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0149 | OPEN | 附魔一档补 4 条：`supreme_protection` / `supreme_efficiency` / `supreme_unbreaking` / `multishot_plus`（M4 / D32 硬指标「只写 JSON5 不编译」，池 C101） |
+| T-0150 | OPEN | 附魔一档补 4 条第二批：`endless_quiver` / `deep_pierce` / `master_angler` / `super_mending`（M4 / D32 硬指标「只写 JSON5 不编译」，池 C101 第二批） |
 
-已验完 **146** 张 / 共 **149** 张。
+已验完 **147** 张 / 共 **150** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
