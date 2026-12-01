@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-01 09:35 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-01 15:45 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0147 | OPEN | 掉落 6→7：`ash_caster` 补掉落表 + 接线（M6 第四层最后一只真实缺口，D1 / D17，内容面卡，池 C99） |
+| T-0148 | OPEN | 武器词条池覆盖面 3→6 基底（`hammer` / `spear` / `staff` 零词条）+ `tools/check_weapon_affix_pool.py` 首尺（M2 词条线 / D22，对账网第六十三例，池 C100） |
 
-已验完 **144** 张 / 共 **147** 张。
+已验完 **145** 张 / 共 **148** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
