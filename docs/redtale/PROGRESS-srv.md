@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-01 15:45 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-01 22:00 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0148 | OPEN | 武器词条池覆盖面 3→6 基底（`hammer` / `spear` / `staff` 零词条）+ `tools/check_weapon_affix_pool.py` 首尺（M2 词条线 / D22，对账网第六十三例，池 C100） |
+| T-0149 | OPEN | 附魔一档补 4 条：`supreme_protection` / `supreme_efficiency` / `supreme_unbreaking` / `multishot_plus`（M4 / D32 硬指标「只写 JSON5 不编译」，池 C101） |
 
-已验完 **145** 张 / 共 **148** 张。
+已验完 **146** 张 / 共 **149** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
