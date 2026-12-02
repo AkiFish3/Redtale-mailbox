@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-02 16:51 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-02 23:03 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,10 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0151 | DOING | `tools/check_enchant_effects.py` —— 附魔 `effects` 组件名白名单对账（M4 / D32，对账网第 65 例，池 C104） |
-| T-0152 | OPEN | 附魔一档补 4 条第三批：`deep_delve` / `hunter_insight` / `plated_core` / `meteor_fall`（M4 / D32 硬指标，池 C101+C103 收口） |
+| T-0153 | OPEN | 第二条技能树 `mage_arcane` + `mage` 职业：12 条技能里 9 条接上玩家获取路径（M7 / D25，池 C106） |
 
-已验完 **148** 张 / 共 **152** 张。
+已验完 **150** 张 / 共 **153** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
