@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-03 17:30 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-03 23:37 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0156 | OPEN | `tools/check_config_knobs.py` —— 四份顶层数值配置「多余键」对账（M2 / D16+D18，对账网第六十七例，池 C111） |
+| T-0157 | OPEN | `tools/check_enchant_keys.py` —— 附魔定义「顶层未知键」对账（M4 / D32，对账网第六十八例，池 C112） |
 
-已验完 **153** 张 / 共 **156** 张。
+已验完 **154** 张 / 共 **157** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
