@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-03 05:12 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-03 11:23 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0154 | OPEN | 战士树扩枝：`unlock_skill` 11→12，`ram_charge` 接上解锁链（M7 / D25，池 C107） |
+| T-0155 | OPEN | `tools/check_affix_stats.py` —— 词条 `stats` 属性键 + 曲线子键对账（M2 / D22，对账网第六十六例，池 C109） |
 
-已验完 **151** 张 / 共 **154** 张。
+已验完 **152** 张 / 共 **155** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
