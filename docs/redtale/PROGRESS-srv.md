@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-04 17:58 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-05 00:06 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0160 | OPEN | `tools/check_affix_keys.py` —— 词条定义「顶层未知键」对账（M2 内容面 / D22，对账网第七十一例，池 C115） |
+| T-0161 | OPEN | `tools/check_drop_keys.py` —— 掉落表「顶层 + 条目未知键」对账（M6 内容面 / D17，对账网第七十二例，池 C116） |
 
-已验完 **157** 张 / 共 **160** 张。
+已验完 **158** 张 / 共 **161** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
