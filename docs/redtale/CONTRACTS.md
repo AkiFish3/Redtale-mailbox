@@ -2113,3 +2113,46 @@ public Map<String, Long> ConfigStore.mtimes();      // 相对路径 → mtime(ms
 - **明确划走（防第二份真相）**：`pieces` ↔ 物品 `set_id` 归属归 `check_set_pieces_sync`、档位件数可达归 `check_set_reach`、`stats` 里的属性键归 `check_items` 的 `_stats()`、`items/*.json5` 的 `set_id` 归 `check_items`；「缺键」也不归本尺。
 - **为什么必须做这个方向**：`SetSpec` 是**全仓唯一没有「未知键」分支的 L1 解析器**（兄弟 `SkillTreeSpec.java:45,53` 有，`MobSpec`/`DropSpec`/`AffixPools`/`EnchantmentGenerator` 也都各有归口），而它的四个顶层取值点全部 `e == null` 直接返默认值、零 WARN。按玩法面排序：`bonuse:` ⇒ 一整条套装线静默失效（D1「套装全做」的落点）；`peices:` ⇒ `pieces` 空表 + `check_set_pieces_sync` vacuous true（**两把尺同时放行**）；`stat:` ⇒ 该档零属性；`nmae:` ⇒ 档位显示名空。`count:` 的 typo 有 WARN 但整档丢失，仍入表（R162-c 第四次复用）。
 - 新增/改名任一键时：**同步本表 + `check_set_keys.TOP_KEYS` / `BONUS_KEYS` 与 `SetSpec` 读取点**（三处锁步，否则 `check_all` 会红或漏检）。
+
+### 4.143 等级/职业两级键白名单冻结（T-0163，R168 派）+ 套装键尺上线（T-0162 VERIFIED）+ 家族口径 `份` 含坏档（R168-a）
+
+- **T-0162 收口**：`check_set_keys.py` 94 行，基线 `共 2 份套装定义 · 5 档加成 · 顶层 8 处/4 种 · 加成 12 处/3 种 · 0 条问题`，反事实 `9·5` / `12·4` / `8·4`+`12·3`+5 条，`check_all` **85/85**、`git status` 恰 3 条；判据④四边界逐条复验（缺目录无栈 / 坏档该份键·档不计 / 顶层数组 / `bonuses[]` 非对象**计数不变**）。
+- **家族统一口径（R168-a，此后所有 `check_*_keys` 一致）**：`份` = **扫描到的文件数（含解析失败）**；「整份不计」只作用于**键/档（曲线）数据**。`处` = 逐键求和，`种` = 该级去重键种类数，`条` = 问题条数（每键一条、不合并）。两级汇总**分级计数、不合并 `种`**。
+- **`levels/*.json5` + `jobs/*.json5` 的两级键只许下列 10 个**（来源 = **读取点** `core/progression/ProgressSpec.java`，不是数据样本；三把在役尺 `check_progress`（schema+属性键）/ `check_progress_base`（`curve.base` 夹顶）/ `check_professions`（**只扫 `professions/`**）都不核「多写」）：
+
+  | 键 | 级别 | 消费点（`ProgressSpec.java`） | 当前用量 |
+  |---|---|---|---|
+  | `id` | 顶层 | `:35-39`（缺/无冒号 WARN 并跳过整条） | 4/4 份 |
+  | `name` | 顶层 | `:45-51`（**`el == null` 静默回落 `defName` = id 冒号后半段、零 WARN**） | 4/4 份 |
+  | `max_level` | 顶层 | `:52-64`（**`el == null` 静默回落 `job ? 50 : 100`、零 WARN** ⇒ 职业 typo 直接落 50） | 4/4 份 |
+  | `curve` | 顶层 | `:65-67`（缺/非对象**有** WARN，仍入表：白名单来源是读取点，R162-c） | 4/4 份 |
+  | `attributes` | 顶层 | `:81-97`（**`ae == null` 整块静默跳过、零 WARN** ⇒ 升级不涨任何属性） | 4/4 份 |
+  | `exp_sources` | 顶层 | `:99-101`（**`se == null` 静默回落 `[kill]`、零 WARN**；**只在 `if (job)` 里生效** ⇒ `levels/` 无此键） | **3/4 份**（`levels/main` 无） |
+  | `mode` | curve | `:70-72`（未知值**有** WARN，回落 geometric） | 4/4 条曲线 |
+  | `base` | curve | `num():73` → `:125-127`（**`el == null` 直接 `return fallback` 100.0、零 WARN**） | 4/4 条 |
+  | `growth` | curve | `num():74`（同上，fallback 1.12；`geometric` 专用） | **3/4 条** |
+  | `exponent` | curve | `num():75`（同上，fallback 1.5；`polynomial` 专用） | **1/4 条**（只有 `jobs/miner`） |
+
+  基线 **`共 4 份等级/职业定义 · 4 条曲线 · 顶层 23 处/6 种 · 曲线 12 处/4 种 · 0 条问题`**；`-v` 首行 `已检查 4 份等级/职业定义 · 白名单 顶层 6 键 / 曲线 4 键`（两个数字都是**常量**；本面顶层实测 `种` 恰 6、曲线实测 `种` 恰 4 ⇒ **第二次两级同时**撞上耦合幻觉 R164-c / R167-c / R168-c，但 `exponent` 只 1/4 份用 ⇒ 相等是巧合）。
+- **明确划走（防第二份真相）**：`curve.base` 超硬顶夹顶归 `check_progress_base`、`max_level` 上界与 `attributes` 属性键合法性归 `check_progress`、`exp_sources` 取值集合由 `ProgressSpec:110-112` 自己 WARN、`id` 重复/格式归 `check_progress`、`jobs/` 与 `skills_trees.classes` 对齐归 `check_trees`；「缺键」不归本尺。
+- 新增/改名任一键时：**同步本表 + `check_level_keys.TOP_KEYS` / `CURVE_KEYS` 与 `ProgressSpec` 读取点**（三处锁步，否则 `check_all` 会红或漏检）。
+
+### 4.144 等级/职业键尺上线（T-0163 VERIFIED）+ `affix_pools` 两级键白名单冻结（T-0164，R169 派）+ 「未知键」族收口宣告
+
+- **T-0163 收口**：`check_level_keys.py` 109 行，基线 `共 4 份等级/职业定义 · 4 条曲线 · 顶层 23 处/6 种 · 曲线 12 处/4 种 · 0 条问题`，反事实 `24·7` / `12·5` / `23·6`+`12·4`+4 条，`check_all` **86/86**、`git status` 恰 3 条；判据④四边界逐条复验（`levels` 缺失、坏档 `份` 含而键不计、顶层数组、`curve` 非对象只跳该曲线）。
+- **「未知键」族面普查结论（R169-a，此后新增内容面必须过这张表）**：`defaults/` 14 子目录 + 6 根文件，**唯一真静默面 = `affix_pools/`**（唯一没有未知键分支的解析器是 `AffixPools`，`grep -c "未知"` = 0）；`skill_trees` 已在 `SkillTreeSpec.java:45,53` 对顶层与节点都 WARN，**不列缺口**。其它面各有尺（见 §4.133~§4.143）。**做完 T-0164 后本族收口，下一族换方向**（候选：C108 二档附魔 / C102 datapack 孤儿 / C90 config drift）。
+- **`affix_pools/*.json5` 的两级键只许下列 9 个**（来源 = **读取点** `items/AffixPools.java#parsePools:83-120`，不是数据样本）：
+
+  | 键 | 级别 | 消费点 | 当前用量 | 缺失时行为 |
+  |---|---|---|---|---|
+  | `id` | 顶层 | `resolveId`（文件名回落），`**有 WARN**` | 2/2 份 | 回落文件名（合法形态） |
+  | `applies_to` | 顶层 | `strings(root,"applies_to")` `:117` → `:181-183`（非数组有 WARN，**缺键无 WARN**） | 2/2 份 | 空表 ⇒ `poolFor` **永不命中任何基底** |
+  | `slots` | 顶层 | `object(root,"slots")` `:112` → `:171-177`（**缺键无 WARN**、非对象有 WARN） | 2/2 份 | null ⇒ 三段槽位全 0 ⇒ **整池零词条** |
+  | `prefix` / `suffix` | 顶层 | `object(root,kind)` `:100`（`KINDS:46`，缺键返回 null + `continue`、**零 WARN**） | 各 2/2 份 | 该段零候选 ⇒ `pick` 返 null、外层 `break`、槽位留空 |
+  | `core` | 顶层 | 同上 | **1/2 份**（`armor_common` 无此段、`slots.core: 0`） | 同上 |
+  | `slots.prefix` / `slots.suffix` | slots | `integer(slots, …)` `:114-116`（**缺键直返 0、零 WARN**） | 各 2/2 份 | 该段 0 槽 ⇒ 该段一件不摇 |
+  | `slots.core` | slots | 同上 | 2/2 份 | 同上（`armor_common` 显式 `core: 0`） |
+
+  基线 **`共 2 份词条池 · 顶层 11 处/6 种 · slots 6 处/3 种 · 0 条问题`**；`-v` 首行 `已检查 2 份词条池 · 白名单 顶层 6 键 / slots 3 键`（两个数字都是**常量**；本面顶层实测 `种` 恰 6、`slots` 实测 `种` 恰 3 ⇒ **第三次两级同时**耦合幻觉 R164-c / R167-c / R168-c；且顶层 `core` 只 1/2 份用 ⇒ 相等是巧合，R168-c）。
+- **明确划走（防第二份真相）**：段内词条 id 的存在性归 `check_affix_pool_refs`；`slots` 数值域/可达性归 `check_affix_reach`；`applies_to` 的基底合法性归 `check_weapon_affix_pool` / `check_items`；`slots` 段名与词条 `kind` 一致性归 `check_affix_pool_refs`（T-0135）；「缺键」不归本尺。
+- 新增/改名任一键时：**同步本表 + `check_affix_pool_keys.POOL_KEYS` / `SLOT_KEYS` 与 `AffixPools.KINDS` / 读取点**（三处锁步，否则 `check_all` 会红或漏检）。

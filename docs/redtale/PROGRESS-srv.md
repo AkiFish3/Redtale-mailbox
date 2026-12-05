@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-05 06:14 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-05 18:28 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0162 | OPEN | `tools/check_set_keys.py` —— 套装定义「顶层 + 加成档未知键」对账（M3 内容面 / D1 套装线，对账网第七十三例，新开池 C117） |
+| T-0164 | OPEN | `tools/check_affix_pool_keys.py` —— `affix_pools/` 的「顶层 + `slots` 子键未知键」对账（M3 内容面 / D1 装备词条线，对账网第七十五例，新开池 C119） |
 
-已验完 **159** 张 / 共 **162** 张。
+已验完 **161** 张 / 共 **164** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
