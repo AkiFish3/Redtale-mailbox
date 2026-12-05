@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-06 00:36 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-06 06:45 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0165 | OPEN | `/redtale config drift` —— jar 默认 ↔ live 配置**内容漂移**只读观测面（C90 收口，M0 观测面 / 对账网第七十六例） |
+| T-0166 | OPEN | `/redtale datapack enchant` —— 生成产物 ↔ 附魔配置**两级集合对账**只读观测面（C102 的「看得见」半边，M0 观测面 / 对账网第七十七例） |
 
-已验完 **162** 张 / 共 **165** 张。
+已验完 **163** 张 / 共 **166** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
