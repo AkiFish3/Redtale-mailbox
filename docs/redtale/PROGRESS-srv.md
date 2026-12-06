@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-06 06:45 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-06 12:54 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0166 | OPEN | `/redtale datapack enchant` —— 生成产物 ↔ 附魔配置**两级集合对账**只读观测面（C102 的「看得见」半边，M0 观测面 / 对账网第七十七例） |
+| T-0167 | OPEN | `/redtale weaponattr` —— 武器动作产物 ↔ 内部引用集合只读对账（D15 活前置的产物面，C122，M0 观测面 / 对账网第七十八例） |
 
-已验完 **163** 张 / 共 **166** 张。
+已验完 **164** 张 / 共 **167** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
