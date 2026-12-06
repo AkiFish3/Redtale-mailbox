@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-06 19:05 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-07 01:13 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0168 | OPEN | `tools/check_weapon_base_cover.py` —— 「武器基底 ↔ `weapon_attributes`」**双向覆盖**对账（D15 活前置的配置侧完整性，对账网第七十九例，新开池 C124） |
+| T-0169 | OPEN | `tools/check_base_tables.py` —— 「`ItemBase` 14 基底 ↔ 5 张派生表」对账（M2 基底冻结面 / D17 + R174 现查，对账网第八十例 ·「第二份真相」族第一例，新开池 C125） |
 
-已验完 **165** 张 / 共 **168** 张。
+已验完 **166** 张 / 共 **169** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 

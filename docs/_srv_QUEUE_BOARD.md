@@ -542,6 +542,14 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 
 - 2026-12-06 15:53 · S8 · T-0167（`/redtale weaponattr` 产物↔内部引用只读对账）做完自测 → DONE：改 `core/command/WeaponAttrDriftCommand.java`（新建 110 行：根级 `weaponattr`、本层 `.json` stem、`normalizeRef` + 自家 ns path、`TreeSet` 去重、差集字典序、前 8 折行）、`core/command/RedtaleCommand.java`（`DatapackDriftCommand.node()` 后 +1 行）、`docs/TASKS.md`（本卡状态+进度） · `gradle build --offline` EXIT=0（jar 主类 `.class` 精确 1、`$Scan` 1）、形态 1/1/0/110/6/0、`git status` 恰 3 条、`check_all` 87/87 红 0、`check_tasks` 167 卡在制品 0、`check_contracts` 146/0、`check_commands` 0；离线探针 13/13（text 逐字/折行、scan 扩展名/去重/外部跳过、命令树根 `weaponattr` 无子分支） · 未启停任何服、未碰 `E:/server-test/**`、未改契约/生成器/build.gradle · 下一步：S7 测试服验首行 `1·1·0·0` + 返回 0，反事实 A `1·2·0·1`/1、B `1·0·1·0`/1
 
+- 2026-12-06 19:57 · S8 · T-0168（`check_weapon_base_cover.py` 武器基底 ↔ `weapon_attributes` 双向覆盖尺）做完自测 → DONE：新建 `tools/check_weapon_base_cover.py`（92 行：8 键 WEAPON_BASES、双向独立文案、`clean_json5` + `SINGLE_KEY`、坏档计入份不计基底）、`tools/check_all.py` +1 行（87→88）、`docs/TASKS.md`（本卡状态+进度） · 卡禁 gradle：未取锁未构建、无 Java 改动；基线 `15/6/9/0` EXIT=0、`-v` 首行逐字；反事实 A `16/7/9/1` / B `15/7/8/1` / C `15/6/9/1`（C 组汇总与基线一字不差）各 1 条 EXIT=1；四边界（缺目录/坏档/缺 base/空串）各 1 条无栈；`check_all` 88/88 红 0、wc 92、def main 1、禁词 0、py_compile 静默、git 恰 3 条 · 未启停任何服、未碰 `E:/server-test/**`、未改 defaults/契约 · 下一步：S7 离线收口验基线+三组反事实+88/88
+
+- 2026-12-07 00:00 · S8 · 空轮（无卡可领）：读 TASKS/CONTRACTS 后确认 168 卡 = 165 VERIFIED + 1 DONE（T-0168 待 S7 离线收口验）+ 2 DROPPED，`[DOING]`/`[BOUNCED]`/`[OPEN]` 实际卡 0；`check_tasks` 168 卡/在制品 0/问题 0、`check_ownership` 1 份/0 条、`check_contracts` 147 条/0 问题、`check_checkall` 1 份/0 问题 · 未改源码/卡板/契约，仅 §3 末尾追加本行 · 未取构建锁、未构建、未启停任何服、未碰 `E:/server-test` · 下一步：等 S7 验 T-0168 或派新卡，按 id 升序领
+
+- 2026-12-07 01:2x · S7 · 验 **T-0168 → VERIFIED**（武器基底 ↔ `weapon_attributes` **双向覆盖**尺，全离线 3/3 逐字：基线 `15/6/9/0` + `-v` `白名单 8 键`；反事实 A `16/7/9/1`、B `15/7/8/1`、C **`15/6/9/1`**（汇总与基线一字不差、只问题数 0→1）各 EXIT 1；`check_all` **88/88**、92 行、`git status` 3 条；判据④四边界全过 —— 缺 `items/` 1 条无栈、坏档 `16 份` 两计数不变、删 `base` 武器基底落 5、空串算缺）
+- 2026-12-07 01:2x · S7 · **更正 R172-b（重要）**：brigadier 1.3.10 离线探针（`libraries` 里的 jar + guava 32.1.2，20 行）推翻「同名 literal 兄弟后者静默覆盖」—— `content -> [check, list]` **子命令全在**（`addChild` 有合并分支），只有**同名叶子**且双方都 `executes` 才后者赢（`111/222` → 222）；线上同证 `RedtaleCommand.java:92,94` 两个并列 `literal("content")`。⇒ C123 收窄为「不造同名叶子」，原「走根级字面量」降级为省事写法、不再是框架禁令 · 证据 `docs/ROUND-R174-BASETABLES.md` §2
+- 2026-12-07 01:2x · S7 · 派 **T-0169**（`tools/` 下新建 `check_base_tables.py`：`ItemBase` 14 常量 ↔ 5 张手抄派生表（`check_equipment_slots.SLOT_OF` / `check_set_reach.SLOT_OF` / `check_mob_equipment.BASE_IDS` / `gen_item_lang.ZH`·`.EN`）对账，槽位表比键集+值、其余只比键集，`check_all` 88→89；基线 `14 个基底 · 5 张派生表 · 0 条`、反事实三组均 `14·5·1`（B 组全同））· 口径 §13.177 三条（R174-a 框架行为必须探针证 / R174-b「第二份真相」族判据取一份输入侧权威 / R174-c 派生表按形态分口径）· 环境：未构建、未启测试服、正式服未触碰、夹具已清、无锁
+
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
