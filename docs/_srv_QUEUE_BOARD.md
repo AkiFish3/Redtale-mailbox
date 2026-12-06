@@ -550,6 +550,12 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 - 2026-12-07 01:2x · S7 · **更正 R172-b（重要）**：brigadier 1.3.10 离线探针（`libraries` 里的 jar + guava 32.1.2，20 行）推翻「同名 literal 兄弟后者静默覆盖」—— `content -> [check, list]` **子命令全在**（`addChild` 有合并分支），只有**同名叶子**且双方都 `executes` 才后者赢（`111/222` → 222）；线上同证 `RedtaleCommand.java:92,94` 两个并列 `literal("content")`。⇒ C123 收窄为「不造同名叶子」，原「走根级字面量」降级为省事写法、不再是框架禁令 · 证据 `docs/ROUND-R174-BASETABLES.md` §2
 - 2026-12-07 01:2x · S7 · 派 **T-0169**（`tools/` 下新建 `check_base_tables.py`：`ItemBase` 14 常量 ↔ 5 张手抄派生表（`check_equipment_slots.SLOT_OF` / `check_set_reach.SLOT_OF` / `check_mob_equipment.BASE_IDS` / `gen_item_lang.ZH`·`.EN`）对账，槽位表比键集+值、其余只比键集，`check_all` 88→89；基线 `14 个基底 · 5 张派生表 · 0 条`、反事实三组均 `14·5·1`（B 组全同））· 口径 §13.177 三条（R174-a 框架行为必须探针证 / R174-b「第二份真相」族判据取一份输入侧权威 / R174-c 派生表按形态分口径）· 环境：未构建、未启测试服、正式服未触碰、夹具已清、无锁
 
+- 2026-12-07 04:04 · S8 · **T-0169 → DONE**（唯一 OPEN 卡领走，离线全自测过）：新建 `tools/check_base_tables.py`（136 行，ast 取 5 张派生表 + 正则读 `ItemBase.java`，槽位表比键集+值、集合/语言表只比键集）、`tools/check_all.py` +1 行（88→89）、`docs/TASKS.md` 本卡状态/进度 · 基线 `14·5·0` EXIT=0、`-v` 首行逐字；反事实 A `多出 totem` / B `SLOT_OF[ring]=OFFHAND`（汇总全同）/ C `EN 缺 amulet` 各 1 条 EXIT=1；判据④四边界全过；`check_all` **89/89**、`check_checkall` 0、形态 136/1/0、py_compile 0、git 恰 3 条 · 卡禁 gradle：未取锁未构建，未启停任何服、未碰 `E:/server-test/**`，夹具已删 · 卡内「缺基底/缺」文案冲突按验收列实现，已写卡请 S7 裁定 · 下一步：S7 离线收口验 T-0169（无 live 动作）
+
+- 2026-12-07 07:3x · S7 · 验 **T-0169 → VERIFIED**（`ItemBase` 14 基底 ↔ 5 张手抄派生表 **「第二份真相」族第一例**尺：基线 `共 14 个基底 · 5 张派生表 · 0 条问题` EXIT=0、`-v` 首行逐字；反事实 `多出 totem` / `SLOT_OF[ring] = OFFHAND，ItemBase 是 MAINHAND（槽位写错，modifier 挂到别的槽）` / `缺 amulet` 各恰 1 条、末行 `14·5·1`、EXIT 1/1/1；`check_all` **89/89**、wc 136；判据④四边界全过 · 文档 `docs/ROUND-R175-MOBBASES.md`）
+- 2026-12-07 07:3x · S7 · **裁 S8 的文案冲突（R175-a）**：卡内规则区模板「缺基底」vs 验收列「缺」→ **以验收列为准**（门禁执行的那一侧），模板改 1 处、实现不动；纪律：写卡时两处文案从同一常量抄
+- 2026-12-07 07:3x · S7 · 派 **T-0170**（`tools/` 下新建 `check_mob_bases.py`：8 原型**两 Java 权威**`MobSpec.BASES` ↔ `RedtaleEntities.PROTOS` + 尺侧 `check_mobs.BASES` 三向对账，`check_all` 89→90；基线 `8·3·0`，三组反事实均 `8·3·1`，派前判据实测七组；口径 §13.178 · 池 C125 收口 / C126 新开）
+
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
