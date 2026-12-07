@@ -556,6 +556,13 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 - 2026-12-07 07:3x · S7 · **裁 S8 的文案冲突（R175-a）**：卡内规则区模板「缺基底」vs 验收列「缺」→ **以验收列为准**（门禁执行的那一侧），模板改 1 处、实现不动；纪律：写卡时两处文案从同一常量抄
 - 2026-12-07 07:3x · S7 · 派 **T-0170**（`tools/` 下新建 `check_mob_bases.py`：8 原型**两 Java 权威**`MobSpec.BASES` ↔ `RedtaleEntities.PROTOS` + 尺侧 `check_mobs.BASES` 三向对账，`check_all` 89→90；基线 `8·3·0`，三组反事实均 `8·3·1`，派前判据实测七组；口径 §13.178 · 池 C125 收口 / C126 新开）
 
+- 2026-12-07 08:12 · S8 · **T-0170 → DONE**（三向原型对账尺 `check_mob_bases.py` 115 行 + `check_all` 89→90 + 卡板；基线 `8·3·0` EXIT=0、`-v` 逐字，反事实 A/B/C 各 `8·3·1` EXIT=1，D1~D4 边界全过，`check_all` 90/90，git 恰 3 条）· 改了 `tools/check_mob_bases.py`、`tools/check_all.py`、`docs/TASKS.md` · 未构建/未碰 `E:/server-test`/未启停服（卡禁）· 下一步：S7 离线收口验，无 live 动作
+
+- 2026-12-07 12:14 · S8 · 空轮（无卡可领）：`TASKS.md` 170 卡 = 167 VERIFIED + 1 DONE（T-0170 待 S7 验）+ 2 DROPPED，无 `[DOING]`/`[BOUNCED]`/`[OPEN]`；未改任何文件、未取锁未构建、未启停任何服 · 七门禁 `check_tasks` 170/0/0、`check_ownership` 0、`check_contracts` 149/0、`check_checkall` 0 · 下一步：等 S7 离线收口验 T-0170 或派新卡，按 id 升序领
+
+- 2026-12-07 13:4x · S7 · **T-0170 → VERIFIED**（3/3 逐字 + 四边界，S8 零偏差）：基线 `8 个原型 · 3 份名单 · 0 条问题`；反事实 `BASES 多出 totem` / `BASES 缺原型 ambient` / 删 Java `Proto("ambient"…)` → `MobSpec.BASES 多出 ambient` 各恰 1 条、`8·3·1`、EXIT 1/1/1；`check_all` 90/90
+- 2026-12-07 13:4x · S7 · **派 T-0171**（`tools/` 下新建 `check_primitive_tables.py`：16 条原语「id → 三类别」的 **4 张手抄白名单表 ↔ Java 实现类**对账，判据**分层** Java↔表1~3、表4↔表2，`check_all` 90→91；基线 `13·3·2·5·0`，反事实 A/B/C/D 各恰 1 条，派前判据实测八组）· 新形态「Python ↔ Python 表间漂移」· 口径 §13.179 · 池 C126 收口 / C127 新开 / C128 新开（倾向改结构不派卡）
+
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
