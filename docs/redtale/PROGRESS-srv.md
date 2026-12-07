@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-07 13:29 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-07 19:43 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0171 | OPEN | `tools/check_primitive_tables.py` —— 「原语 id → 三类别」**5 张手抄白名单表 ↔ Java 实现类**对账（M5 原语冻结面 / D17 + R176 现查，对账网第八十二例 ·「第二份真相」族第三例，新开池 C127） |
+| T-0172 | OPEN | `tools/check_enchant_product_content.py` —— 附魔产物**内容面** ↔ 配置对账（T-0166 只比文件名集合，C121 / M4 附魔管线 / 对账网第八十三例） |
 
-已验完 **168** 张 / 共 **171** 张。
+已验完 **169** 张 / 共 **172** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
