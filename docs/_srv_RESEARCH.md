@@ -8340,3 +8340,15 @@ dev 问的第 2 问「改名历史」，答案不是"没查到"，而是**结构
 - **2.90.4 `[S4建议]` 切片（不改 S7 文档）**：① **10 分钟 · 显示/经验** = A1（给剑看 tooltip）+ A5（`level info` 玩家段）+ C1（杀 10 只看经验两层相加）+ C2（升级面板）；② **10 分钟 · 技能树** = C3 `tree state` + C4 `tree take` + C5 `tree skills` + C6 未解锁 `cast` 被拦；③ **15 分钟 · 专业/掉落** = F1 挖石 +3 / F2 挖木 +2 / F5 熔铁 +15（差值口径）+ E6 `drops` 与原版并存；④ **夜间段** = B2/B3（夜里站 3~5 分钟 ×2）；⑤ **回归段** = D4（V7 已绿）+ A8（改 `display.json5` + reload）。
 - **2.90.5 `[S4建议]` 排序**：A/C 不动配置 → D 消耗材料（30 级 + 剑 + 两本 I 级书）→ F 要挖/熔 → B 等天黑。一次坐下按 **A→C→D→F→B** 串行，**40~50 分钟可收 30+ 条**；只有 15 分钟时收 **A1/A5/C1/C2/C3/C4** 六条，覆盖显示/经验/技能树三条主链，信息密度最高。属执行侧排序，**不设通过线、不登记待拍板、不新增行动/决策/需求单**。
 - **2.90.6 `[待验证]`** 切片 3 的 F 组依赖「三个事件只有真玩家触发」（R66 已证 FakePlayer 不进钩子）；若 Aki 用创造模式挖/熔，`ItemSmeltedEvent` 是否同样触发未验——建议用生存模式跑 F 组。
+
+### 第 100 批 · 首次部署 7 项 gate 只读盘点：3 已满足 / 2 自动 / 1 待 Aki 一句（2026-12-08 第 100 轮，证据轮）
+
+> 用途：第 98 批把进服瓶颈收敛为「真人回执 + jar 进正式服」，本轮回答后半句「进正式服还差什么」。只读 `E:/server-1.21.1`（mods / config / world / server.properties / user_jvm_args / logs）+ `E:/RedtaleProject` 源码写路径。接 B-45 / T64 / PLAN_NEXT §7.2。
+
+- **2.91.1 `[事实]`** 正式服盘点：`mods` **228 jar、0 redtale**；`config/redtale_project` **不存在**；`world/datapacks` 仅 `redtale_bountiful_fix`；`world` **47M**；`server-port=25566`、`max-players=20`、`simulation-distance=6`、`view-distance=8`；`-Xms7G -Xmx12G`（注释：双服 worst case 24G < 31.9G 物理）。
+- **2.91.2 `[事实]`** G0 已证：11-26 17:51:42 首行 → 17:52:55 `Done (11.968s)` → 17:53:41 末行，**无 crash report**（最近仍 10-12）；291 条 ERROR/FATAL 绝大多数为 TagLoader 跨 mod 缺引用。
+- **2.91.3 `[事实]`** 产物写路径：`EnchantmentGenerator.generateAll`（`:55` / `:92`）与 `WeaponAttributesGenerator.generateAll`（`:66` / `:120`）均写 `datapackRoot.resolve("data")`，根为 `<world>/datapacks/redtale_project/`（测试服已有该目录）；正式服首启会新建。
+- **2.91.4 `[事实]`** 正式服已装 **BetterCombat 2.4.0+1.21.1 / Curios 9.5.1+1.21.1 / AttributeFix 21.1.3 / spell_engine 1.10.9 / spell_power 1.6.0** ⇒ `weapon_attributes` 6 处 `bettercombat:*` 外部引用可解析（不会全走内置回落），与测试服口径一致。
+- **2.91.5 `[事实]`** 首启配置量：仓内 **96 份** vs test live **100 份**，差 4 份（items 多 3、`weapon_attributes/` 1）为 test-only ⇒ 正式服首启预期 **96 份**；`ensureDefaults` 只补缺不覆盖。
+- **2.91.6 `[S4建议]`** Gate 表：G0 已证 / G1 jar 入 mods（需 Aki）/ G2 首启自举（自动）/ G3 产物 datapack（自动，目录可写性未验）/ **G4 spell_engine+spell_power 去留（需 Aki 一句，默认保留——D11 只排除「自研实现这两个」，不等于拆 mod）** / G5 端口+内存（已满足）/ G6 回滚（已满足）。**不登记 wiki 收件箱**：部署未排期，属未来门而非当前阻塞；Aki 决定部署时按 §7.2 走一遍即可。
+- **2.91.7 `[待验证]`** ① `world/datapacks` 目录可写性（11-26 起服未生成产物，因为没装 jar，不能证明可写）；② 首启 96 份与 test 100 份的 4 份差异是否只来自 test-only 手工件（已按目录名推断，未逐文件 diff）。
