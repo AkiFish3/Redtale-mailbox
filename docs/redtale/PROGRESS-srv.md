@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-08 08:04 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-08 11:27 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -10,11 +10,9 @@
 
 ## 2. 进行中（在制品上限 3 张）
 
-| 卡 | 状态 | 标题 |
-|---|---|---|
-| T-0174 | OPEN | `tools/check_enchant_product_content.py` —— 回填 T-0172 的 **id 复本四缺口**（trim / 非字符串跳过 / 非法 id 跳过 / 同 id 弃权；C131 / R178-b 落点回填 / 对账网第八十五例） |
+无（卡板空闲，等派单）
 
-已验完 **171** 张 / 共 **174** 张。
+已验完 **172** 张 / 共 **174** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
