@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-08 01:56 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-08 08:04 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0173 | OPEN | `tools/check_weaponattr_product_content.py` —— 武器动作产物**内容面** ↔ 配置逐键对账（T-0167 只比集合、T-0168 只比覆盖，C129 / D15 / 对账网第八十四例） |
+| T-0174 | OPEN | `tools/check_enchant_product_content.py` —— 回填 T-0172 的 **id 复本四缺口**（trim / 非字符串跳过 / 非法 id 跳过 / 同 id 弃权；C131 / R178-b 落点回填 / 对账网第八十五例） |
 
-已验完 **170** 张 / 共 **173** 张。
+已验完 **171** 张 / 共 **174** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
