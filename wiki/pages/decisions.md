@@ -258,6 +258,15 @@ order: 0
 - 拍板：_待填_
 <!-- inbox:key=S7-20261127-123651 -->
 
+### Q-026-S7-enchant-retire · [Q-026] 附魔「下架」语义：reload 要不要 prune 孤儿产物，还是只报清单等手工删
+- 队列：S7·移植工程
+- 时间：2026-12-10 00:11
+- 问题：R182 实测：产物文件是附魔注册表的唯一来源，生成器只写不删、reload 与启动都不 prune。只删配置（产物 `zz_probe.json` 仍在）重启后，被删的那条照样 bake —— 三面读数 配置 17 / 产物 19 / 注册 19，而 `datapack enchant` 只报「仅产物有」不拦（live 的 `frost_edge` 自 R24 起一直如此）。运营要在磁盘上手删 `world/datapacks/redtale_project/data/redtale_project/enchantment/<id>.json` 才能真的下架，且必须再重启一次。
+- 选项：A 不自动 prune：reload 只报「仅产物有」清单（现状），下架=删配置+删产物+重启，写进运维文档 ／ B reload 时按配置集合 prune 孤儿产物（自动删文件；风险：可能删到同目录别的数据包/手工恢复的文件，且仍需重启才生效） ／ C 新增只读命令 `/redtale datapack orphan` 列清单 + 手工删，不自动动文件
+- 默认：A（不自动删、只报清单；本轮已在 ROUND-R182 写全三步下架口径）
+- 拍板：_待填_
+<!-- inbox:key=Q-026-S7-enchant-retire -->
+
 ## 已定
 
 

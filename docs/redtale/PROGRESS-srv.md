@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-09 13:04 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-10 00:12 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0175 | OPEN | `EnchantRegistryCommand` —— `/redtale enchantreg`：附魔**注册表面**只读清单（第三张网，C132 / 对账网第八十六例） |
+| T-0176 | OPEN | `enchantreg <id>` 单条查询 —— 「这条附魔启动后到底生效没有」一句话答案（C132 续，T-0175 第二用法） |
 
-已验完 **172** 张 / 共 **175** 张。
+已验完 **173** 张 / 共 **176** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
