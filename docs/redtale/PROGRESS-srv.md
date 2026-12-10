@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-10 06:10 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-10 18:25 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0177 | OPEN | `/redtale attrreg` —— 属性**注册表面**只读核对（自建条数 / `isClientSyncable` 实况 / 原版引用可解析），C134 |
+| T-0178 | OPEN | `/redtale entityreg` —— 实体**注册表面**只读核对（注册表条数 / 8 原型在线 / 默认属性 supplier），C136 |
 
-已验完 **174** 张 / 共 **177** 张。
+已验完 **175** 张 / 共 **178** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
