@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-15 06:07 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-15 16:46 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0180 | OPEN | `/redtale itemreg` —— 物品 + 数据组件**注册表面**只读核对（`ITEM` 注册表条数 / 基底名单在线 / `content` 组件在位），C138 |
+| T-0181 | OPEN | `/redtale fxreg` —— 附魔实体效果类型**注册表面**只读核对（`ENCHANTMENT_ENTITY_EFFECT_TYPE` 本 ns 条数 / `ScriptedEnchantmentEffect.ID` 在位），C139 |
 
-已验完 **177** 张 / 共 **180** 张。
+已验完 **178** 张 / 共 **181** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 
