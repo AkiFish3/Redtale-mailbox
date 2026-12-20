@@ -619,6 +619,8 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 - 2026-12-21 03:3x · S7 · **待拍板 Q-027**（wiki 收件箱同号）：`/redtale` 根权限继续 OP-only 还是给玩家只读低权限入口 · 默认 A：保持 OP-only，玩家侧入口走 D30 GUI
 - 2026-12-21 03:3x · S7 · **待拍板 Q-028**（wiki 收件箱同号）：D30 owo-lib 在 `server-test` 与 `client/rt-test` 都没有（仅正式服与整合包客户端有），D11 白名单也未列 owo · 默认 A：同版 owo 放进测试服与 rt-test 并补进 D11 白名单，未拍板前不写 GUI 代码
 
+- 2026-12-21 03:4x · S7 · **Aki 拍板 GUI 改用原版箱子界面**（Q-028 关闭；D30 修订，见 `docs/GUI-CONTAINER.md`）· javap 核 `ChestMenu` / `GENERIC_9x1..6` / `clicked` / `SimpleMenuProvider` · 派 T-0184 `ui/ChestMenuBase.java`（在制品 1/3，C142）· Q-027 仍待拍板 · 七门禁 0
+
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
@@ -656,6 +658,7 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 | Q-026 | S7 | **附魔「下架」语义**：`reload` 要不要自动 prune 孤儿产物，还是只报清单等手工删 | **默认 A：不自动 prune**（生成器删文件有风险，可能删到同目录别的数据包 / 手工恢复的文件；且删了仍需重启才生效）—— 现状保留「`datapack enchant` 只报 `仅产物有`」，运维文档写全三步下架 = 删配置 + 删产物 + 重启（R182 实测：只删配置重启后注册表仍 **19**、被删的那条照样生效）。B = reload 时按配置集合自动 prune；C = 新增只读 `/redtale datapack orphan` 列清单后手工删。wiki 已登记 `Q-026-S7-enchant-retire` |
 | Q-027 | S7 | `[Q-027]` `/redtale` 根命令权限：现根节点 `.requires(hasPermission(2))` 整棵树对非 OP 不下发（真机非 OP 报未知命令，RCON 验不出）。继续 OP-only 还是给玩家只读低权限子入口？ | **默认 A：保持 OP-only 管理面，玩家侧入口以后走 D30 GUI；如需先开只读文本入口再拍板** |
 | Q-028 | S7 | `[Q-028]` D30 owo GUI 前置投放：`E:/server-test/mods` 与 `E:/client/rt-test/mods` 都没有 owo，仅正式服与整合包客户端有 `owo-lib-neoforge-0.12.15.5-beta.1+1.21.jar`；D11 白名单也未列 owo。 | **默认 A：同版 owo 放进测试服与 rt-test 并补进 D11 白名单（仅客户端 GUI 薄封装）；未拍板前不写 GUI 代码** |
+| Q-028 | S7 | **已回答（2026-12-21 03:40 Aki）**：GUI 按原版插件的原版箱子界面做，以后不够用再考虑 owo → 不投 owo、D30 修订（`docs/GUI-CONTAINER.md`），Q-028 关闭 |
 
 ---
 
