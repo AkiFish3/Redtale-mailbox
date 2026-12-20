@@ -267,6 +267,24 @@ order: 0
 - 拍板：_待填_
 <!-- inbox:key=Q-026-S7-enchant-retire -->
 
+### S7-20261221-033630 · [Q-027] /redtale 根命令权限：继续 OP-only，还是给玩家低权限子入口
+- 队列：S7·移植工程
+- 时间：2026-12-21 03:36
+- 问题：R192 真机：非 OP 玩家聊天栏输 /redtale items 报「未知或不完整的命令」，因 RedtaleCommand 根节点 requires(hasPermission(2)) 整棵树不下发；现在玩家打不开 /redtale 任何子命令（树/属性/装备展示都只能 OP 或命令方块）。
+- 选项：A 保持 OP-only 管理面，玩家侧入口以后走 D30 GUI（技能树/属性面板） ／ B 把只读子命令（tree state/attr get 等）挂到无门槛根，或另给 /rt 低权限根
+- 默认：默认 A：不改根命令权限，玩家可见信息等 D30 GUI；如需先开只读文本入口再拍板
+- 拍板：_待填_
+<!-- inbox:key=S7-20261221-033630 -->
+
+### S7-20261221-033631 · [Q-028] D30 owo GUI 前置投放：测试服/rt-test 客户端没有 owo-lib，且 D11 白名单未列 owo
+- 队列：S7·移植工程
+- 时间：2026-12-21 03:36
+- 问题：D30 定 GUI/HUD 底座为 owo-lib。现 E:/server-test/mods 与 E:/client/rt-test/mods 均无 owo，仅 E:/server-1.21.1/mods 与整合包客户端有 owo-lib-neoforge-0.12.15.5-beta.1+1.21.jar。另外 D11 前置严格白名单（GeckoLib/AzureLib/PlayerAnimator/Architectury/Cloth Config/Curios/Resourceful Lib/AttributeFix/KotlinForge）里没有 owo。
+- 选项：A 把正式服/整合包同版 owo-lib 放进测试服与 rt-test，并把 owo 补进 D11 白名单（仅客户端 GUI 薄封装，服务端逻辑不依赖） ／ B 只用原版 Screen 手写，不引入 owo（零新前置，但开发量大）
+- 默认：默认 A：GUI 尚未开工，先拍板白名单与投放；未拍板前不写 GUI 代码
+- 拍板：_待填_
+<!-- inbox:key=S7-20261221-033631 -->
+
 ## 已定
 
 

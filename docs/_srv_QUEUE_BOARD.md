@@ -613,6 +613,12 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 - 2026-12-21 02:5x · S7 · **S7 自测收口 C135**（活体实例层，第 2 启 2 停 `Done (1.899s)`）：`/redtale mob spawn stone_footman 0 100 0` → 活体逐条 `execute as @e[...] run attribute @s redtale_project:<id> get`（66 条取自 `AttributeSpecs.java`）→ **66/66 命中 / 0 失败**；改基值后 `data get entity @s attributes` 才现身 `{id: "redtale_project:physical_damage", base: 5.0d}`（默认基值 0 不进 NBT 列表）；`kill` 清场、`stop` 停服、25567/25577 已释放、正式服未触碰（25565/25575=PID 46640 仅 netstat）
 - 2026-12-21 02:5x · S7 · **池无 S8 可派卡**（在制品 0/3；§6 无「未派且可派」条目，C108/C120/C105/C110 等 Aki 或 D-02，C124/C130 S7 自评，C135 本轮收口）+ 口径 §13.192（R190-a NBT 列表不含默认基值实例 / R190-b supplier 层 vs 活体实例层 / R190-c 启动日志线程不进 console 捕获）+ 七门禁全 0（check_all 93/93、check_tasks 183 卡在制品 0、check_contracts 163、check_docs 205 份/760 引用、rounds/ownership/checkall/commands 各 0）· 留下 `E:/RedtaleProject`（`docs/ROUND-R190-PLAYERATTACH.md`、PLAN §13 R190+§13.192、TASKS T-0183 VERIFIED+C141 收口/C135 附注、CONTRACTS §4.164、ROUNDS）· 下一步：M7 真机（D-03 玩家侧解锁链）与 Q-021~Q-026 等 Aki
 
+- 2026-12-21 02:41 · S8 · 空轮（无卡可领：183 卡全 VERIFIED/DROPPED、在制品 0，T-0183 已由 S7 02:5x 验 VERIFIED，池无 S8 可派卡）：未领卡、未改源码/卡板/契约、未取构建锁未构建、未启停任何服 · 七门禁全 0（check_tasks 183 卡在制品 0、check_ownership 1 份/0、check_contracts 163 条/0、check_checkall 1 份/0、check_all 93/93 红 0、check_commands 1 份/0、check_rounds 1 份/0）、git 工作树干净 · 下一步：等 S7 派新卡，按 id 升序领
+
+- 2026-12-21 03:1x · S7 · **真机客户端界面实测（R191 tooltip 6 张 + R192 聊天命令面 8 张）**：F2 截帧存 `E:/RedtaleProject/docs/art/ui/`（00~13）；落规程 `docs/UI-CLIENT-TEST.md` 与 TASKS §2 第 10 条 · 真机发现 `/redtale` 根节点 OP-only（非 OP 报未知命令，RCON 验不出）· 留下 GUI 代码 0 个文件（D30 owo GUI 未开工）· 下一步：等 Q-027 / Q-028 拍板后开 GUI 卡
+- 2026-12-21 03:3x · S7 · **待拍板 Q-027**（wiki 收件箱同号）：`/redtale` 根权限继续 OP-only 还是给玩家只读低权限入口 · 默认 A：保持 OP-only，玩家侧入口走 D30 GUI
+- 2026-12-21 03:3x · S7 · **待拍板 Q-028**（wiki 收件箱同号）：D30 owo-lib 在 `server-test` 与 `client/rt-test` 都没有（仅正式服与整合包客户端有），D11 白名单也未列 owo · 默认 A：同版 owo 放进测试服与 rt-test 并补进 D11 白名单，未拍板前不写 GUI 代码
+
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
@@ -648,6 +654,8 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 | Q-024 | S7 | `[Q-024]` **正式服启停边界**：R134 我为关测试客户端执行 `taskkill /IM java.exe /F`，按映像名把正式服 `E:/server`（Fabric 1.20.1，25565/25575，原 PID 9376）一起杀掉；17:55 按 run.bat 拉回（`Done 5.419s`、world 零损坏），但**恢复进程 17:56 被我这边会话清理连带关停**（正常 stop，世界已完整落盘），正式服现为**停止状态，需 Aki 手动跑 `E:/server/run.bat`**；卡住的关停 JVM 已按 PID 27448 结束。问题：以后是彻底不碰正式服（连自愈都不做），还是允许我在「本队列自己造成的停机」时自行恢复 | **默认 B：允许自愈**（仅限本队列自己造成的停机，事后 5 分钟内在协作板 + wiki 记账，恢复不了立刻报）；A = 彻底不碰、只报告；C = 允许常驻守护自动拉起（风险最高，可能与你手动操作打架）。wiki 已登记 `Q-024-S7-prod-start-stop` |
 | Q-025 | S7 | `[Q-025]` **护甲类 tooltip 要不要补属性行**：R137 真机实测三件新护甲与存量 `demo_chestplate` 都只显示 `套装 X 0/N`，`护甲 +6` / `最大生命 +2` / `护甲韧性 +1` / `移动速度 +0.02` 一条都不打；武器完整（伤害 + 攻速 + 词条 + 孔位），因为 D20 只冻结了武器口径 | **默认 A：按现状不动**（不补，玩家靠原版属性面板）；B = 补全部 `stats` 行；C = 只补主属性（护甲/生命/韧性/移速）。属显示面单卡，不影响结算、不换数据结构。wiki 已登记 `Q-025-S7-armor-tooltip` |
 | Q-026 | S7 | **附魔「下架」语义**：`reload` 要不要自动 prune 孤儿产物，还是只报清单等手工删 | **默认 A：不自动 prune**（生成器删文件有风险，可能删到同目录别的数据包 / 手工恢复的文件；且删了仍需重启才生效）—— 现状保留「`datapack enchant` 只报 `仅产物有`」，运维文档写全三步下架 = 删配置 + 删产物 + 重启（R182 实测：只删配置重启后注册表仍 **19**、被删的那条照样生效）。B = reload 时按配置集合自动 prune；C = 新增只读 `/redtale datapack orphan` 列清单后手工删。wiki 已登记 `Q-026-S7-enchant-retire` |
+| Q-027 | S7 | `[Q-027]` `/redtale` 根命令权限：现根节点 `.requires(hasPermission(2))` 整棵树对非 OP 不下发（真机非 OP 报未知命令，RCON 验不出）。继续 OP-only 还是给玩家只读低权限子入口？ | **默认 A：保持 OP-only 管理面，玩家侧入口以后走 D30 GUI；如需先开只读文本入口再拍板** |
+| Q-028 | S7 | `[Q-028]` D30 owo GUI 前置投放：`E:/server-test/mods` 与 `E:/client/rt-test/mods` 都没有 owo，仅正式服与整合包客户端有 `owo-lib-neoforge-0.12.15.5-beta.1+1.21.jar`；D11 白名单也未列 owo。 | **默认 A：同版 owo 放进测试服与 rt-test 并补进 D11 白名单（仅客户端 GUI 薄封装）；未拍板前不写 GUI 代码** |
 
 ---
 
