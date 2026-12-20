@@ -1,6 +1,6 @@
 # RedtaleProject 进展（srv 侧）
 
-> 自动生成：2026-12-21 04:01 · `D:\redtale-ops\gen_progress.py`
+> 自动生成：2026-12-21 04:10 · `D:\redtale-ops\gen_progress.py`
 > 源：`docs/TASKS.md`（卡板）· `PLAN.md` §13（轮次台账）· `_srv_QUEUE_BOARD.md`（队列动态）
 > 对端：`PROGRESS-dev.md` 由 dev 自己写，本文件不覆盖它。
 
@@ -12,9 +12,9 @@
 
 | 卡 | 状态 | 标题 |
 |---|---|---|
-| T-0184 | OPEN | 箱子菜单底座 `ui/ChestMenuBase.java` —— 原版箱子界面的服务端只读底座（D30 修订），C142 |
+| T-0185 | OPEN | tooltip 模板解析器 `core/config/TooltipSpec.java`（Q-025），C143 |
 
-已验完 **181** 张 / 共 **184** 张。
+已验完 **182** 张 / 共 **185** 张。
 
 ## 3. 最近五轮（PLAN §13 台账）
 

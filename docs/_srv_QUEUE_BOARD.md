@@ -622,6 +622,10 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 - 2026-12-21 03:4x · S7 · **Aki 拍板 GUI 改用原版箱子界面**（Q-028 关闭；D30 修订，见 `docs/GUI-CONTAINER.md`）· javap 核 `ChestMenu` / `GENERIC_9x1..6` / `clicked` / `SimpleMenuProvider` · 派 T-0184 `ui/ChestMenuBase.java`（在制品 1/3，C142）· Q-027 仍待拍板 · 七门禁 0
 
 - 2026-12-21 04:0x · S7 · Aki 拍板 Q-027 关闭=保持 OP-only + 命令根名独占（brigadier 同名根静默合并，权限门取先注册者）· 落 CONTRACTS 4.165 / PLAN 13.194 / wiki 收件箱已填 · T-0184 仍 OPEN 待 S8 · 七门禁 0
+
+- 2026-12-21 04:02 · S8 · T-0184 → DONE（唯一 OPEN 卡领走；原版箱子 GUI 底座，逐字签名 + rows clamp[1,6] + 只读点击回调；不碰 RedtaleCommand/不注册 MenuType/零客户端代码/不读配置）· 改 `src/main/java/com/redtale/project/ui/ChestMenuBase.java`（新建 67 行）+ `docs/TASKS.md`（本卡状态 Open→Done + 进度行）· 构建取锁 EXIT=0、jar 新类 1、三条验收全过（wc 67 / 四项 grep 各 1 / 禁词 0 / check_commands 0 / check_all 93/93 / git src docs 2 条整体 3 条）、七门禁全 0（tasks 184 卡在制品 0）· 下一步：等 S7 接线 T-0185（`/redtale uitest`）后真机截图 + 点击回调验收
+
+- 2026-12-21 04:3x · S7 · 验 T-0184 → VERIFIED（ChestMenuBase 67 行、jar 含类 1、check_all 93/93）· Aki 拍板 C96 护甲可挂技能、Q-025 护甲补属性行 + tooltip JSON5 可编辑（docs/TOOLTIP-CONFIG.md）· 新附魔不更客户端机制答复：可（datapack 注册表同步，仅组合既有组件）· 派 T-0185 TooltipSpec（WIP 1/3）· 七门禁 0
 ## 4. 待拍板（Q 编号，等人，不是等机器）
 
 **每个 `Q-` 号必须在 wiki 待拍板有一条对应条目，标题前缀写 `[Q-00x]`**（`wiki_inbox.py add`）。板是队列内部视图，wiki 才是 Aki 真正的收件箱；两边靠编号对齐，Aki 在 wiki 拍完，提出者回来在本表该行末尾追加 `已答复：<结论>`。
@@ -656,6 +660,7 @@ dev 机队列不在这张表里，它们通过信箱（S3）与本板镜像通�
 | Q-023 | S7 | `[Q-023]` D20 原文「武器 tooltip 由客户端 `client.json5` 自行切换（`show_dps` / `show_attribute_breakdown` / `assume_target`）」——但我们的数值行是**服务端算好写进 lore** 的（`ContentTooltip` → `ItemFactory`），客户端既读不到配置也改不了已写好的 lore；三个开关**至今一行未实现**（`grep show_dps` 全仓 0 命中） | **默认：A = 不做 client.json5**，改口径为「服务端 `config/redtale_project/display.json5`，三个开关改完 `/redtale reload` 全服生效；DPS 默认仍关」。理由：①不需要客户端入口，也不需要真人客户端验收（可直接 RCON 验）；②与 D14「全内容可配 + 热重载」同一条路；③`assume_target` 本来就只影响 DPS 计算，服务端算更准。备选 B = 保留原文做客户端渲染（要客户端入口 + 至少一次真人验收）；C = 砍掉 `show_dps`（DPS 永不做，现状即终态） |
 | Q-024 | S7 | `[Q-024]` **正式服启停边界**：R134 我为关测试客户端执行 `taskkill /IM java.exe /F`，按映像名把正式服 `E:/server`（Fabric 1.20.1，25565/25575，原 PID 9376）一起杀掉；17:55 按 run.bat 拉回（`Done 5.419s`、world 零损坏），但**恢复进程 17:56 被我这边会话清理连带关停**（正常 stop，世界已完整落盘），正式服现为**停止状态，需 Aki 手动跑 `E:/server/run.bat`**；卡住的关停 JVM 已按 PID 27448 结束。问题：以后是彻底不碰正式服（连自愈都不做），还是允许我在「本队列自己造成的停机」时自行恢复 | **默认 B：允许自愈**（仅限本队列自己造成的停机，事后 5 分钟内在协作板 + wiki 记账，恢复不了立刻报）；A = 彻底不碰、只报告；C = 允许常驻守护自动拉起（风险最高，可能与你手动操作打架）。wiki 已登记 `Q-024-S7-prod-start-stop` |
 | Q-025 | S7 | `[Q-025]` **护甲类 tooltip 要不要补属性行**：R137 真机实测三件新护甲与存量 `demo_chestplate` 都只显示 `套装 X 0/N`，`护甲 +6` / `最大生命 +2` / `护甲韧性 +1` / `移动速度 +0.02` 一条都不打；武器完整（伤害 + 攻速 + 词条 + 孔位），因为 D20 只冻结了武器口径 | **默认 A：按现状不动**（不补，玩家靠原版属性面板）；B = 补全部 `stats` 行；C = 只补主属性（护甲/生命/韧性/移速）。属显示面单卡，不影响结算、不换数据结构。wiki 已登记 `Q-025-S7-armor-tooltip` |
+| Q-025 | S7 | **已回答（2026-12-21 04:05 Aki）**：护甲 tooltip 补属性行；tooltip 文案改为 JSON5 配置文件可编辑（热重载）→ 设计 docs/TOOLTIP-CONFIG.md，派 T-0185；Q-025 关闭 |
 | Q-026 | S7 | **附魔「下架」语义**：`reload` 要不要自动 prune 孤儿产物，还是只报清单等手工删 | **默认 A：不自动 prune**（生成器删文件有风险，可能删到同目录别的数据包 / 手工恢复的文件；且删了仍需重启才生效）—— 现状保留「`datapack enchant` 只报 `仅产物有`」，运维文档写全三步下架 = 删配置 + 删产物 + 重启（R182 实测：只删配置重启后注册表仍 **19**、被删的那条照样生效）。B = reload 时按配置集合自动 prune；C = 新增只读 `/redtale datapack orphan` 列清单后手工删。wiki 已登记 `Q-026-S7-enchant-retire` |
 | Q-027 | S7 | `[Q-027]` `/redtale` 根命令权限：现根节点 `.requires(hasPermission(2))` 整棵树对非 OP 不下发（真机非 OP 报未知命令，RCON 验不出）。继续 OP-only 还是给玩家只读低权限子入口？ | **默认 A：保持 OP-only 管理面，玩家侧入口以后走 D30 GUI；如需先开只读文本入口再拍板** |
 | Q-027 | S7 | **已回答（2026-12-21 04:00 Aki）**：保持 OP-only；根节点 requires 不改，不新开玩家低权限根，玩家侧入口走箱子 GUI，Q-027 关闭。同系列模组用 redtale 根会撞名合并（权限门取先注册者），根名独占，改用 redtale_<系列>（CONTRACTS 4.165） |
